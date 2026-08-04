@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create EXCO Account — CASOR UNIPORT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{ --navy:#0B1F44; --navy-dark:#071531; --gold:#FFC72C; --gold-dark:#E6A800; --cream:#F7F3E8; }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'Poppins',sans-serif;
+            background:var(--navy);
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+        }
+        .login-box{
+            background:#fff;
+            width:100%; max-width:400px;
+            padding:44px 36px;
+            border-radius:6px;
+        }
+        .login-box .eyebrow{
+            font-family:'Montserrat',sans-serif;
+            font-weight:800;
+            font-size:12px;
+            letter-spacing:2px;
+            color:var(--gold-dark);
+            text-transform:uppercase;
+            display:block;
+            text-align:center;
+        }
+        .login-box h1{
+            font-family:'Montserrat',sans-serif;
+            font-weight:900;
+            font-size:24px;
+            color:var(--navy);
+            text-transform:uppercase;
+            margin:8px 0 28px;
+            text-align:center;
+        }
+        label{ display:block; font-size:13px; font-weight:600; color:#444; margin-bottom:6px; }
+        input{
+            width:100%; padding:13px 14px; border:1px solid #ddd; border-radius:4px;
+            margin-bottom:18px; font-family:'Poppins',sans-serif; font-size:14px;
+        }
+        input:focus{ outline:none; border-color:var(--gold-dark); }
+        button{
+            width:100%; padding:14px; background:var(--gold); color:var(--navy-dark);
+            border:none; border-radius:4px; font-family:'Montserrat',sans-serif;
+            font-weight:800; text-transform:uppercase; letter-spacing:.5px; font-size:14px;
+            cursor:pointer; transition:.25s;
+        }
+        button:hover{ background:var(--gold-dark); }
+        button:disabled{ opacity:.6; cursor:not-allowed; }
+        .error-msg, .success-msg{
+            font-size:13px; padding:10px 12px; border-radius:4px; margin-bottom:16px; display:none;
+        }
+        .error-msg{ background:#fdeaea; color:#b3261e; }
+        .success-msg{ background:#e9f7ec; color:#1e7a34; }
+        .back-link{
+            display:block; text-align:center; margin-top:22px; font-size:13px; color:#888;
+        }
+        .back-link a{ color:var(--navy); font-weight:600; text-decoration:none; }
+        .hint{ font-size:11px; color:#999; margin:-12px 0 18px; }
+        .loading-indicator { text-align:center; padding:20px; display:none; }
+        .spinner { 
+            display:inline-block; width:30px; height:30px; 
+            border:4px solid #ddd; border-top:4px solid var(--gold); 
+            border-radius:50%; animation:spin 1s linear infinite; 
+        }
+        @keyframes spin { 0%{ transform:rotate(0deg); } 100%{ transform:rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <span class="eyebrow">CASOR UNIPORT</span>
+    <h1>Create EXCO Account</h1>
+
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="success-msg" id="successMsg"></div>
+
+    <form id="signupForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="Your full name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@casoruniport.com">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="At least 6 characters" minlength="6">
+        <p class="hint">After signup, verify your email — you'll be auto-approved if an admin has already added you to the EXCO list.</p>
+
+        <button type="submit" id="signupBtn">Create Account</button>
+    </form>
+
+    <div class="loading-indicator" id="loadingIndicator">
+        <div class="spinner"></div>
+        <p style="margin-top:12px;font-size:14px;color:#666;">Waiting for email verification...</p>
+        <p style="font-size:12px;color:#999;">Check your email and click the verification link</p>
+        <button onclick="resendVerification()" style="margin-top:16px;padding:10px 24px;background:var(--gold);border:none;border-radius:4px;font-weight:700;cursor:pointer;">Resend Verification Email</button>
+    </div>
+
+    <span class="back-link">Already have an account? <a href="login.html">Sign in</a></span>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+const form = document.getElementById('signupForm');
+const errorMsg = document.getElementById('errorMsg');
+const successMsg = document.getElementById('successMsg');
+const signupBtn = document.getElementById('signupBtn');
+const loadingIndicator = document.getElementById('loadingIndicator');
+
+let verificationInterval = null;
+let currentUser = null;
+
+function friendlyError(code){
+    const map = {
+        'auth/email-already-in-use': 'An account already exists for that email — try signing in instead.',
+        'auth/invalid-email': 'That email address looks invalid.',
+        'auth/weak-password': 'Password should be at least 6 characters.',
+        'auth/network-request-failed': 'Network error. Check your connection.',
+    };
+    return map[code] || 'Something went wrong. Please try again.';
+}
+
+async function resendVerification() {
+    try {
+        await currentUser.sendEmailVerification();
+        alert('✅ Verification email resent! Check your inbox (and spam folder).');
+    } catch (err) {
+        alert('❌ Could not resend: ' + err.message);
+    }
+}
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    successMsg.style.display = 'none';
+    loadingIndicator.style.display = 'none';
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    signupBtn.disabled = true;
+    signupBtn.textContent = 'Creating account...';
+
+    try {
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        currentUser = cred.user;
+        await cred.user.updateProfile({ displayName: name });
+
+        // Send verification email
+        await cred.user.sendEmailVerification();
+
+        // Create EXCO document with "unverified" status
+        await db.collection('excos').doc(cred.user.uid).set({
+            name: name,
+            email: email,
+            status: 'unverified',
+            uid: cred.user.uid,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        // Show loading/verification screen
+        form.style.display = 'none';
+        loadingIndicator.style.display = 'block';
+
+        // Start checking for email verification
+        let attempts = 0;
+        verificationInterval = setInterval(async () => {
+            attempts++;
+            await cred.user.reload();
+
+            if (cred.user.emailVerified) {
+                clearInterval(verificationInterval);
+
+                // BUG FIX: force-refresh the ID token before writing.
+                // cred.user.reload() only updates the local user object's
+                // emailVerified flag — it does NOT update the
+                // email_verified claim baked into the cached auth token
+                // that Firestore security rules actually read
+                // (request.auth.token.email_verified). Without this call,
+                // the write below is evaluated against a stale "false"
+                // claim and is denied even for a legitimately verified,
+                // preapproved user, and this whole flow would appear to
+                // hang forever with no explanation.
+                await cred.user.getIdToken(true);
+
+                try {
+                    // AUTO-APPROVE — only succeeds if security rules confirm
+                    // this email is on the admin's preapproved list.
+                    await db.collection('excos').doc(cred.user.uid).update({
+                        status: 'approved',
+                        verifiedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                    loadingIndicator.innerHTML = `
+                        <div style="text-align:center;padding:20px;">
+                            <div style="font-size:48px;margin-bottom:16px;">✅</div>
+                            <h3 style="color:var(--navy);margin-bottom:8px;">Account Approved!</h3>
+                            <p style="color:#666;margin-bottom:16px;">Your email was verified and you've been approved!</p>
+                            <a href="login.html" style="display:inline-block;padding:12px 32px;background:var(--gold);color:var(--navy-dark);font-weight:800;text-transform:uppercase;border-radius:4px;text-decoration:none;">Go to Login →</a>
+                        </div>
+                    `;
+                } catch (approveErr) {
+                    // Verified, but not on the preapproved list yet — this
+                    // used to be a silent, unhandled rejection that left
+                    // the spinner running with no feedback at all.
+                    loadingIndicator.innerHTML = `
+                        <div style="text-align:center;padding:20px;">
+                            <div style="font-size:48px;margin-bottom:16px;">📩</div>
+                            <h3 style="color:var(--navy);margin-bottom:8px;">Email Verified</h3>
+                            <p style="color:#666;margin-bottom:16px;">Your email is verified, but this account isn't on the approved EXCO list yet. Contact an admin to be added, then sign in.</p>
+                            <a href="login.html" style="display:inline-block;padding:12px 32px;background:var(--navy);color:#fff;font-weight:800;text-transform:uppercase;border-radius:4px;text-decoration:none;">Go to Login →</a>
+                        </div>
+                    `;
+                }
+            } else if (attempts > 60) {
+                // Timeout after 3 minutes (60 * 3 seconds)
+                clearInterval(verificationInterval);
+                loadingIndicator.innerHTML = `
+                    <div style="text-align:center;padding:20px;">
+                        <div style="font-size:48px;margin-bottom:16px;">⏰</div>
+                        <h3 style="color:var(--navy);margin-bottom:8px;">Waiting for Verification</h3>
+                        <p style="color:#666;margin-bottom:16px;">We haven't seen your verification yet.</p>
+                        <button onclick="resendVerification()" style="padding:10px 24px;background:var(--gold);border:none;border-radius:4px;font-weight:700;cursor:pointer;margin-right:10px;">Resend Email</button>
+                        <a href="login.html" style="display:inline-block;padding:10px 24px;background:var(--navy);color:#fff;border-radius:4px;text-decoration:none;">Go to Login</a>
+                    </div>
+                `;
+            }
+        }, 3000); // Check every 3 seconds
+
+    } catch (err) {
+        errorMsg.textContent = friendlyError(err.code);
+        errorMsg.style.display = 'block';
+        signupBtn.disabled = false;
+        signupBtn.textContent = 'Create Account';
+    }
+});
+</script>
+
+</body>
+</html>

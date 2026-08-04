@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CASOR UNIPORT</title>
+
+    <!-- ===== FONTS ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+    />
+
+    <!-- ===== FONT AWESOME ===== -->
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <!-- ===== STYLES ===== -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="CASOR Logo" />
+            <div>
+                <h2>CASOR UNIPORT</h2>
+                <span>Christ Ambassadors Students' Outreach</span>
+            </div>
+        </div>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="#units">Units</a>
+            <a href="#messages">Messages</a>
+            <a href="#events">Events</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="portal/login.html" class="nav-link-exco">
+                <i class="fas fa-lock"></i> EXCO Login
+            </a>
+        </nav>
+
+        <a href="portal/login.html" class="nav-btn">Join Us</a>
+
+        <div class="menu" id="menuToggle" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+
+        <div class="hero-shape"></div>
+
+        <div class="hero-grid">
+
+            <div class="hero-inner">
+                <p class="hero-eyebrow">CASOR UNIPORT</p>
+                <h1 class="hero-headline">
+                    A FELLOWSHIP<br />
+                    YOU CAN CALL<br />
+                    <span>HOME</span>
+                </h1>
+                <p class="hero-meta">casoruniport.com &nbsp;•&nbsp; @casoruniport</p>
+                <p class="hero-address">University of Port Harcourt, Choba, Rivers State</p>
+                <p class="hero-service">JOIN US FOR SUNDAY SERVICE AT 9:00 AM</p>
+                <a href="#events" class="hero-btn">Join A Service</a>
+            </div>
+
+            <div class="hero-photo torn-photo">
+                <img src="images/CASOR.jpg" alt="CASOR fellowship" />
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TICKER / INFO STRIP ================= -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>WELCOME NEW STUDENTS</span>
+            <span>•</span>
+            <span>FIND YOUR UNIT</span>
+            <span>•</span>
+            <span>BIBLE STUDY EVERY WEDNESDAY</span>
+            <span>•</span>
+            <span>SUNDAY SERVICE AT 9AM</span>
+            <span>•</span>
+            <!-- Duplicate for seamless loop -->
+            <span>WELCOME NEW STUDENTS</span>
+            <span>•</span>
+            <span>FIND YOUR UNIT</span>
+            <span>•</span>
+            <span>BIBLE STUDY EVERY WEDNESDAY</span>
+            <span>•</span>
+            <span>SUNDAY SERVICE AT 9AM</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <!-- ================= FIND YOUR PLACE ================= -->
+    <section class="find-place" id="units">
+
+        <div class="section-head">
+            <span class="eyebrow">SERVE WITH US</span>
+            <h2>Find Your Place. <span>Serve With Purpose.</span></h2>
+            <p>Every member has a place to grow, serve and make impact. Explore
+            the units and find where you fit in the CASOR family.</p>
+        </div>
+
+        <div class="place-grid">
+
+            <div class="place-card">
+                <div class="torn-photo">
+                    <img src="images/media.jpg" alt="Publicity Unit" />
+                </div>
+                <h3>Publicity Unit</h3>
+                <a href="portal/login.html" class="btn-pill">Join Now</a>
+            </div>
+
+            <div class="place-card">
+                <div class="torn-photo">
+                    <!-- TODO: replace with a real Choir unit photo -->
+                    <img src="images/CASOR.jpg" alt="Choir" />
+                </div>
+                <h3>Choir</h3>
+                <a href="portal/login.html" class="btn-pill">Join Now</a>
+            </div>
+
+            <div class="place-card">
+                <div class="torn-photo">
+                    <img src="images/prayer_unit.jpg" alt="Prayer Unit" />
+                </div>
+                <h3>Prayer Unit</h3>
+                <a href="portal/login.html" class="btn-pill">Join Now</a>
+            </div>
+
+            <div class="place-card">
+                <div class="torn-photo">
+                    <!-- TODO: replace with a real Ushering unit photo -->
+                    <img src="images/media.jpg" alt="Ushering" />
+                </div>
+                <h3>Ushering</h3>
+                <a href="portal/login.html" class="btn-pill">Join Now</a>
+            </div>
+
+            <div class="place-card">
+                <div class="torn-photo">
+                    <img src="images/Evangelism.jpg" alt="Evangelism" />
+                </div>
+                <h3>Evangelism</h3>
+                <a href="portal/login.html" class="btn-pill">Join Now</a>
+            </div>
+
+            <div class="place-card">
+                <div class="torn-photo">
+                    <!-- TODO: replace with a real Technical Unit photo -->
+                    <img src="images/prayer.jpg" alt="Technical Unit" />
+                </div>
+                <h3>Technical Unit</h3>
+                <a href="portal/login.html" class="btn-pill">Join Now</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= WHAT'S CASOR ALL ABOUT ================= -->
+    <section class="whats-happening" id="about">
+
+        <div class="wh-media">
+            <div class="torn-photo">
+                <img src="images/CASOR.jpg" alt="CASOR fellowship" class="wh-main" />
+            </div>
+            <div class="wh-accent torn-photo">
+                <img src="images/prayer.jpg" alt="Prayer" />
+            </div>
+        </div>
+
+        <div class="wh-content">
+            <span class="eyebrow">WHAT'S CASOR ALL ABOUT?</span>
+            <h2>Growing In Christ, Together</h2>
+            <p>
+                Christ Ambassadors Students' Outreach (CASOR) is a vibrant
+                fellowship at the University of Port Harcourt raising
+                disciples who know God, influence their campus and
+                transform society.
+            </p>
+            <p>
+                Through worship, Bible study, prayer, outreach and
+                leadership development, we equip students to live
+                purposefully for Christ, every single semester.
+            </p>
+            <a href="#contact" class="btn-outline">Download Our Handbook</a>
+        </div>
+
+    </section>
+
+    <!-- ================= EVENTS ================= -->
+    <section class="events-strong" id="events">
+
+        <div class="scallop-top"></div>
+
+        <div class="section-head light">
+            <span class="eyebrow">WHAT'S HAPPENING</span>
+            <h2>#CASORStrong Events</h2>
+            <p>Mark your calendar and be sure to RSVP as needed to stay updated.</p>
+        </div>
+
+        <div class="events-row">
+
+            <div class="event-card-2">
+                <div class="event-img">
+                    <span class="event-date">AUG<br />24</span>
+                    <div class="torn-photo">
+                        <img src="images/CASOR.jpg" alt="Semester Launch" />
+                    </div>
+                </div>
+                <span class="event-tag">Semester Launch</span>
+                <h3>New Semester Kickoff</h3>
+                <a href="portal/login.html" class="btn-pill">Apply Now</a>
+            </div>
+
+            <div class="event-card-2">
+                <div class="event-img">
+                    <span class="event-date">SEPT<br />05</span>
+                    <div class="torn-photo">
+                        <img src="images/prayer.jpg" alt="Prayer Night" />
+                    </div>
+                </div>
+                <span class="event-tag">Prayer Night</span>
+                <h3>Night Of Prayer</h3>
+                <a href="portal/login.html" class="btn-pill">RSVP</a>
+            </div>
+
+            <div class="event-card-2">
+                <div class="event-img">
+                    <span class="event-date">SEPT<br />20</span>
+                    <div class="torn-photo">
+                        <img src="images/media.jpg" alt="Campus Outreach" />
+                    </div>
+                </div>
+                <span class="event-tag">Outreach</span>
+                <h3>Campus Outreach</h3>
+                <a href="portal/login.html" class="btn-pill">Sign Up</a>
+            </div>
+
+        </div>
+
+        <div class="scallop-bottom"></div>
+
+    </section>
+
+    <!-- ================= WE'D LOVE TO SEE YOU ================= -->
+    <section class="see-you" id="gallery">
+
+        <div class="overlay"></div>
+
+        <div class="see-you-content">
+            <span class="eyebrow">THIS SUNDAY</span>
+            <h2>We'd LOVE To See You <span>In-Person</span></h2>
+            <p>Whether you're a fresher or a returning student, it's your first
+            time or you're coming back, we're saving a seat just for you.</p>
+            <a href="#events" class="btn-gold">Plan Your Visit</a>
+        </div>
+
+        <div class="see-you-footer">
+            <div class="syf-logo">
+                <img src="images/logo.png" alt="CASOR Logo" />
+                <span>CASOR UNIPORT</span>
+            </div>
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="contact">
+
+        <div class="newsletter-row">
+            <h3>Stay Connected</h3>
+            <p>Receive updates about events, sermons and fellowship activities.</p>
+            <form id="newsletterForm">
+                <input
+                type="email"
+                id="newsletterEmail"
+                placeholder="Enter your email"
+                required
+                />
+                <button type="submit">Subscribe</button>
+            </form>
+            <p id="newsletterFeedback" style="margin-top:12px;font-size:14px;color:var(--gold);display:none;"></p>
+        </div>
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>CASOR UNIPORT</h3>
+                <p>Raising Kingdom Ambassadors for Global Impact.</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#units">Units</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Service Times</h4>
+                <p>Sunday - 9:00 AM</p>
+                <p>Wednesday - 5:00 PM</p>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p>University of Port Harcourt</p>
+                <p><a href="mailto:casoruniport@gmail.com">casoruniport@gmail.com</a></p>
+                <p>+234 XXX XXX XXXX</p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 CASOR UNIPORT. All Rights Reserved.</p>
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', function() {
+            const isOpen = mainNav.classList.toggle('active');
+            menuToggle.classList.toggle('open', isOpen);
+            // Toggle icon
+            const icon = this.querySelector('i');
+            icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        });
+
+        // Close menu when a nav link is clicked (on mobile)
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 900) {
+                    mainNav.classList.remove('active');
+                    menuToggle.classList.remove('open');
+                    const icon = menuToggle.querySelector('i');
+                    if (icon) icon.className = 'fas fa-bars';
+                }
+            });
+        });
+
+        // ===== NEWSLETTER FORM =====
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterEmail = document.getElementById('newsletterEmail');
+        const newsletterFeedback = document.getElementById('newsletterFeedback');
+
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = newsletterEmail.value.trim();
+
+            if (!email) {
+                newsletterFeedback.textContent = 'Please enter your email address.';
+                newsletterFeedback.style.color = '#ff6b6b';
+                newsletterFeedback.style.display = 'block';
+                return;
+            }
+
+            // Simple email validation
+            if (!email.includes('@') || !email.includes('.')) {
+                newsletterFeedback.textContent = 'Please enter a valid email address.';
+                newsletterFeedback.style.color = '#ff6b6b';
+                newsletterFeedback.style.display = 'block';
+                return;
+            }
+
+            // Store in localStorage (or you could send to Firebase)
+            try {
+                let subscribers = JSON.parse(localStorage.getItem('casor_newsletter') || '[]');
+                if (!subscribers.includes(email)) {
+                    subscribers.push(email);
+                    localStorage.setItem('casor_newsletter', JSON.stringify(subscribers));
+                }
+                newsletterFeedback.textContent = '✅ You\'re subscribed! Check your email for updates.';
+                newsletterFeedback.style.color = '#4caf50';
+                newsletterFeedback.style.display = 'block';
+                newsletterEmail.value = '';
+            } catch (err) {
+                newsletterFeedback.textContent = 'Something went wrong. Please try again.';
+                newsletterFeedback.style.color = '#ff6b6b';
+                newsletterFeedback.style.display = 'block';
+            }
+        });
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,713 @@
+/* =========================
+   FONTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* =========================
+   RESET
+========================= */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    color:#222;
+    overflow-x:hidden;
+    line-height:1.7;
+    width:100%;
+}
+img{ max-width:100%; width:100%; display:block; }
+a{ text-decoration:none; }
+ul{ list-style:none; }
+
+:root{
+    --navy:#0B1F44;
+    --navy-dark:#071531;
+    --gold:#FFC72C;
+    --gold-dark:#E6A800;
+    --cream:#F7F3E8;
+}
+
+/* =========================
+   SIGNATURE TORN-PAPER PHOTO EFFECT
+   Used across the site so every photo reads as one consistent brand motif
+   instead of plain rectangular crops.
+========================= */
+.torn-photo{
+    position:relative;
+    background:#fff;
+    padding:12px 12px 18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+}
+.torn-photo img{
+    display:block;
+    width:100%;
+    object-fit:cover;
+    clip-path: polygon(
+        0 3%,4% 0,8% 3%,12% 0,16% 3%,20% 0,24% 3%,28% 0,32% 3%,36% 0,40% 3%,44% 0,48% 3%,
+        52% 0,56% 3%,60% 0,64% 3%,68% 0,72% 3%,76% 0,80% 3%,84% 0,88% 3%,92% 0,96% 3%,100% 0,
+        100% 97%,96% 100%,92% 97%,88% 100%,84% 97%,80% 100%,76% 97%,72% 100%,68% 97%,64% 100%,
+        60% 97%,56% 100%,52% 97%,48% 100%,44% 97%,40% 100%,36% 97%,32% 100%,28% 97%,24% 100%,
+        20% 97%,16% 100%,12% 97%,8% 100%,4% 97%,0 100%
+    );
+}
+
+/* =========================
+   TOP UTILITY BAR
+========================= */
+.topbar{
+    background:var(--navy-dark);
+    color:#cfd6e4;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:9px 8%;
+}
+.topbar-left{ display:flex; flex-wrap:wrap; }
+.topbar-left span{ margin-right:25px; white-space:nowrap; }
+.topbar-right{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.topbar-right a{ color:#cfd6e4; white-space:nowrap; }
+.topbar-btn{
+    background:var(--gold);
+    color:var(--navy-dark) !important;
+    font-weight:700;
+    padding:6px 16px;
+    border-radius:3px;
+    white-space:nowrap;
+}
+
+/* =========================
+   HEADER / NAV
+========================= */
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:18px 8%;
+    background:var(--navy);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.logo{ display:flex; align-items:center; gap:14px; min-width:0; }
+.logo img{ width:48px; flex-shrink:0; }
+.logo h2{
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:.5px;
+    color:#fff;
+    text-transform:uppercase;
+    white-space:nowrap;
+}
+.logo span{ color:#9aa6bf; font-size:12px; white-space:nowrap; }
+
+nav{ display:flex; align-items:center; gap:30px; }
+nav a{
+    color:#fff;
+    font-weight:600;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    position:relative;
+}
+nav a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-8px;
+    width:0; height:2px;
+    background:var(--gold);
+    transition:.3s;
+}
+nav a:hover::after{ width:100%; }
+
+/* EXCO login link — a real, unmistakable padlock icon (Font Awesome),
+   set apart from the regular nav links with a subtle pill so it reads
+   as "sign in" at a glance instead of just another menu item. */
+.nav-link-exco{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:30px;
+}
+.nav-link-exco i{ font-size:12px; color:var(--gold); }
+.nav-link-exco::after{ display:none; }
+.nav-link-exco:hover{ border-color:var(--gold); background:rgba(255,255,255,.06); }
+
+.nav-btn{
+    background:var(--gold);
+    color:var(--navy-dark);
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:14px;
+    padding:12px 26px;
+    letter-spacing:.5px;
+    flex-shrink:0;
+    white-space:nowrap;
+}
+.nav-btn:hover{ background:#fff; }
+
+/* Hamburger / close toggle.
+   BUG FIX: the mobile nav overlay (below) opens at z-index:2000, which
+   sat ABOVE this button (previously no z-index, so it defaulted under
+   the nav once the nav had a higher stacking value). That's why the
+   icon visually swapped to an X in the DOM but nobody could see or tap
+   it — it was rendering underneath the open menu. Giving the toggle a
+   higher z-index than the nav, plus its own tap-target circle, fixes it. */
+.menu{
+    display:none;
+    font-size:22px;
+    color:#fff;
+    cursor:pointer;
+    flex-shrink:0;
+    z-index:2001;
+    width:44px;
+    height:44px;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    transition:.25s;
+}
+.menu.open{ background:rgba(255,255,255,.12); }
+
+/* =========================
+   HERO
+========================= */
+.hero{
+    position:relative;
+    background:var(--navy);
+    overflow:hidden;
+}
+.hero-shape{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(160deg, var(--navy) 62%, var(--navy-dark) 62%);
+}
+.hero-shape::after{
+    content:'';
+    position:absolute;
+    top:-30%; right:6%;
+    width:38%; height:160%;
+    background:var(--gold);
+    opacity:.07;
+    clip-path:polygon(35% 0,100% 0,65% 100%,0% 100%);
+}
+
+.hero-grid{
+    position:relative;
+    z-index:5;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:50px;
+    align-items:center;
+    max-width:1400px;
+    margin:0 auto;
+    padding:120px 8% 90px;
+}
+
+.hero-inner{ color:#fff; }
+.hero-eyebrow{
+    font-family:'Montserrat',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:3px;
+    color:var(--gold);
+    margin-bottom:18px;
+}
+.hero-headline{
+    font-family:'Montserrat',sans-serif;
+    font-weight:900;
+    font-size:62px;
+    line-height:1;
+    text-transform:uppercase;
+    letter-spacing:-1px;
+    word-wrap:break-word;
+}
+.hero-headline span{ color:var(--gold); }
+.hero-meta{
+    margin-top:26px;
+    font-family:'Montserrat',sans-serif;
+    font-weight:700;
+    font-size:17px;
+}
+.hero-address,
+.hero-service{
+    margin-top:8px;
+    font-size:14px;
+    letter-spacing:1px;
+    color:#dbe0ec;
+    text-transform:uppercase;
+}
+.hero-service{ color:var(--gold); font-weight:700; }
+.hero-btn{
+    display:inline-block;
+    margin-top:34px;
+    background:var(--gold);
+    color:var(--navy-dark);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:16px 40px;
+    transition:.3s;
+}
+.hero-btn:hover{ background:#fff; transform:translateY(-4px); }
+
+.hero-photo{
+    transform:rotate(-2deg);
+}
+.hero-photo img{ height:480px; object-fit:cover; }
+
+/* =========================
+   TICKER
+========================= */
+.ticker{
+    background:var(--gold);
+    color:var(--navy-dark);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:12px 0;
+}
+.ticker-track{
+    display:inline-flex;
+    gap:18px;
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    animation:scrollTicker 22s linear infinite;
+}
+@keyframes scrollTicker{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+/* =========================
+   SECTION HEAD
+========================= */
+.section-head{
+    text-align:center;
+    max-width:650px;
+    margin:0 auto 60px;
+    padding:0 20px;
+}
+.eyebrow{
+    display:inline-block;
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:2px;
+    color:var(--gold-dark);
+    margin-bottom:14px;
+}
+.section-head h2{
+    font-family:'Montserrat',sans-serif;
+    font-weight:900;
+    font-size:40px;
+    text-transform:uppercase;
+    color:var(--navy);
+    line-height:1.15;
+}
+.section-head h2 span{ color:var(--gold-dark); }
+.section-head p{ margin-top:16px; color:#666; }
+.section-head.light .eyebrow{ color:var(--gold); }
+.section-head.light h2{ color:#fff; }
+.section-head.light p{ color:#c4cbdc; }
+
+/* =========================
+   FIND YOUR PLACE
+========================= */
+.find-place{ padding:110px 8% 100px; background:#fff; }
+.place-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:34px;
+}
+.place-card{
+    background:var(--cream);
+    text-align:center;
+    padding:0 0 26px;
+    transition:.35s;
+}
+.place-card .torn-photo{ padding:10px 10px 16px; box-shadow:none; }
+.place-card .torn-photo img{ height:190px; }
+.place-card h3{
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:19px;
+    color:var(--navy);
+    text-transform:uppercase;
+    margin:14px 0 16px;
+    padding:0 10px;
+}
+.place-card:hover{ transform:translateY(-8px); }
+.place-card:hover .torn-photo{ box-shadow:0 20px 40px rgba(0,0,0,.12); }
+
+.btn-pill{
+    display:inline-block;
+    border:2px solid var(--navy);
+    color:var(--navy);
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:10px 26px;
+    border-radius:30px;
+    transition:.3s;
+}
+.btn-pill:hover{ background:var(--navy); color:#fff; }
+
+/* =========================
+   WHAT'S CASOR ALL ABOUT
+========================= */
+.whats-happening{
+    padding:110px 8%;
+    background:var(--cream);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+.wh-media{ position:relative; }
+.wh-media .torn-photo{ transform:rotate(-1.5deg); }
+.wh-main{ height:400px; object-fit:cover; }
+.wh-accent{
+    position:absolute;
+    width:190px;
+    bottom:-40px; right:-40px;
+    transform:rotate(4deg);
+}
+.wh-accent img{ height:160px; }
+
+.wh-content .eyebrow{ color:var(--gold-dark); }
+.wh-content h2{
+    font-family:'Montserrat',sans-serif;
+    font-weight:900;
+    font-size:38px;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:14px 0 22px;
+}
+.wh-content p{ color:#555; margin-bottom:16px; }
+.btn-outline{
+    display:inline-block;
+    margin-top:14px;
+    border:2px solid var(--navy);
+    color:var(--navy);
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:14px;
+    text-transform:uppercase;
+    padding:14px 32px;
+    transition:.3s;
+}
+.btn-outline:hover{ background:var(--navy); color:#fff; }
+
+/* =========================
+   EVENTS - STRONG
+========================= */
+.events-strong{
+    position:relative;
+    background:var(--navy);
+    padding:90px 8% 110px;
+}
+.scallop-top,
+.scallop-bottom{
+    position:absolute;
+    left:0; width:100%; height:22px;
+    background:
+    radial-gradient(circle at 11px 11px,#fff 11px,transparent 12px)
+    repeat-x;
+    background-size:22px 22px;
+}
+.scallop-top{ top:-1px; }
+.scallop-bottom{ bottom:-1px; transform:rotate(180deg); }
+
+.events-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+.event-card-2{
+    background:#fff;
+    text-align:center;
+    padding-bottom:26px;
+    transition:.35s;
+}
+.event-img{ position:relative; }
+.event-img .torn-photo{ padding:10px 10px 16px; box-shadow:none; }
+.event-img img{ height:190px; }
+.event-date{
+    position:absolute;
+    top:22px; left:22px;
+    background:var(--gold);
+    color:var(--navy-dark);
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:13px;
+    text-align:center;
+    line-height:1.2;
+    padding:8px 12px;
+    text-transform:uppercase;
+    z-index:2;
+}
+.event-tag{
+    display:block;
+    margin-top:20px;
+    color:var(--gold-dark);
+    font-weight:700;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+.event-card-2 h3{
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    font-size:20px;
+    color:var(--navy);
+    text-transform:uppercase;
+    margin:10px 0 18px;
+    padding:0 10px;
+}
+.event-card-2:hover{ transform:translateY(-8px); }
+
+/* =========================
+   WE'D LOVE TO SEE YOU
+========================= */
+.see-you{
+    position:relative;
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+    linear-gradient(rgba(7,21,49,.78),rgba(7,21,49,.88)),
+    url(images/worship.jpg);
+    background-size:cover;
+    background-position:center;
+    color:#fff;
+    padding:120px 8% 40px;
+}
+.see-you-content{ max-width:700px; }
+.see-you .eyebrow{ color:var(--gold); }
+.see-you h2{
+    font-family:'Montserrat',sans-serif;
+    font-weight:900;
+    font-size:44px;
+    text-transform:uppercase;
+    margin:14px 0 20px;
+    line-height:1.15;
+}
+.see-you h2 span{ color:var(--gold); }
+.see-you p{ color:#dbe0ec; margin-bottom:32px; }
+.btn-gold{
+    display:inline-block;
+    background:var(--gold);
+    color:var(--navy-dark);
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:16px 40px;
+    transition:.3s;
+}
+.btn-gold:hover{ background:#fff; transform:translateY(-4px); }
+
+.see-you-footer{
+    margin-top:80px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    border-top:1px solid rgba(255,255,255,.2);
+    padding-top:24px;
+}
+.syf-logo{ display:flex; align-items:center; gap:12px; }
+.syf-logo img{ width:36px; }
+.syf-logo span{
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:14px;
+}
+.socials{ display:flex; gap:14px; }
+.socials a{
+    width:38px; height:38px;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.1);
+    border-radius:50%;
+    color:#fff;
+    transition:.3s;
+    flex-shrink:0;
+}
+.socials a:hover{ background:var(--gold); color:var(--navy-dark); }
+
+/* =========================
+   FOOTER
+========================= */
+footer{ background:var(--navy-dark); color:#fff; padding:0 8% 30px; }
+
+.newsletter-row{
+    text-align:center;
+    padding:80px 0 60px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+.newsletter-row h3{
+    font-family:'Montserrat',sans-serif;
+    font-weight:900;
+    font-size:32px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+.newsletter-row p{ color:#c4cbdc; margin-bottom:30px; }
+.newsletter-row form{
+    display:flex;
+    justify-content:center;
+    max-width:520px;
+    margin:0 auto;
+}
+.newsletter-row input{
+    flex:1;
+    min-width:0;
+    padding:16px 20px;
+    border:none;
+    background:#fff;
+}
+.newsletter-row button{
+    padding:16px 30px;
+    background:var(--gold);
+    border:none;
+    color:var(--navy-dark);
+    font-weight:800;
+    text-transform:uppercase;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.footer-grid{
+    padding:60px 0 0;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+.footer-grid h3,
+.footer-grid h4{
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    font-size:16px;
+}
+.footer-grid p{ color:#b8c0d6; margin-bottom:8px; font-size:14px; }
+.footer-grid ul li{ margin-bottom:12px; }
+.footer-grid a{ color:#b8c0d6; font-size:14px; transition:.3s; }
+.footer-grid a:hover{ color:var(--gold); }
+
+.footer-bottom{
+    margin-top:50px;
+    padding:24px 0;
+    border-top:1px solid rgba(255,255,255,.12);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    font-size:13px;
+    color:#b8c0d6;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* ----- Tablets / small laptops ----- */
+@media (max-width:1100px){
+    .hero-headline{ font-size:50px; }
+    .hero-grid{ grid-template-columns:1fr; padding:110px 8% 60px; }
+    .hero-photo{ order:-1; }
+    .hero-photo img{ height:320px; }
+    .place-grid{ grid-template-columns:repeat(2,1fr); }
+    .whats-happening{ grid-template-columns:1fr; }
+    .events-row{ grid-template-columns:1fr; max-width:480px; margin:0 auto; }
+    .footer-grid{ grid-template-columns:repeat(2,1fr); }
+    .wh-media{ margin-bottom:60px; }
+}
+
+/* ----- iPad / tablet-portrait & below: nav collapses ----- */
+@media (max-width:900px){
+    .topbar{ padding:9px 6%; font-size:12px; }
+    .topbar-left span:nth-child(2){ display:none; }
+    header{ padding:16px 6%; }
+    nav{
+        position:fixed;
+        top:0; left:-100%;
+        width:100%; height:100vh;
+        background:var(--navy);
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:28px;
+        transition:.4s;
+        z-index:2000;
+    }
+    nav.active{ left:0; }
+    .menu{ display:flex; }
+    .nav-btn{ display:none; }
+    .hero-headline{ font-size:40px; }
+    .find-place{ padding:80px 6% 70px; }
+    .whats-happening{ padding:80px 6%; }
+    .events-strong{ padding:70px 6% 90px; }
+    .wh-accent{ width:130px; right:-15px; bottom:-25px; }
+    .wh-accent img{ height:110px; }
+    .see-you{ padding:100px 6% 40px; }
+    .see-you-footer{ flex-direction:column; gap:20px; text-align:center; }
+    footer{ padding:0 6% 30px; }
+}
+
+/* ----- Large phones ----- */
+@media (max-width:600px){
+    .topbar{ font-size:11px; justify-content:center; text-align:center; }
+    .topbar-left{ justify-content:center; width:100%; }
+    .topbar-left span{ margin-right:14px; }
+    .topbar-right{ width:100%; justify-content:center; }
+    .logo h2{ font-size:16px; }
+    .logo span{ font-size:10px; }
+    .logo img{ width:38px; }
+    .hero-grid{ padding:100px 6% 50px; }
+    .hero-headline{ font-size:32px; }
+    .hero-eyebrow{ font-size:12px; letter-spacing:2px; }
+    .hero-meta{ font-size:15px; }
+    .hero-photo img{ height:220px; }
+    .hero-btn{ padding:14px 30px; width:100%; text-align:center; }
+    .section-head h2{ font-size:28px; }
+    .place-grid{ grid-template-columns:1fr; }
+    .wh-content h2{ font-size:28px; }
+    .wh-main{ height:260px; }
+    .wh-accent{ width:110px; }
+    .wh-accent img{ height:90px; }
+    .see-you h2{ font-size:30px; }
+    .newsletter-row h3{ font-size:24px; }
+    .newsletter-row form{ flex-direction:column; gap:12px; }
+    .footer-grid{ grid-template-columns:1fr; text-align:center; gap:30px; }
+    .footer-bottom{ flex-direction:column; gap:14px; text-align:center; justify-content:center; }
+}
+
+/* ----- Small phones ----- */
+@media (max-width:400px){
+    .hero-headline{ font-size:27px; }
+    .hero-address,.hero-service{ font-size:12px; }
+    .section-head h2{ font-size:24px; }
+    .wh-accent{ display:none; }
+    .see-you h2{ font-size:24px; }
+}
